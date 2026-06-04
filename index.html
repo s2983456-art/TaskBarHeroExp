@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskBarHero EXP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-bar" aria-label="stage experience controls">
+        <div class="title-block">
+          <h1>TaskBarHero EXP</h1>
+          <p id="summaryText">讀取中</p>
+        </div>
+        <label class="level-control" for="playerLevel">
+          <span>玩家等級</span>
+          <input id="playerLevel" type="number" min="1" max="200" step="1" value="33" inputmode="numeric" />
+        </label>
+      </section>
+
+      <section class="table-shell" aria-label="stage ranking">
+        <table>
+          <thead>
+            <tr>
+              <th><button type="button" data-sort="stage">關卡 <span aria-hidden="true"></span></button></th>
+              <th><button type="button" data-sort="stageLevel">等級 <span aria-hidden="true"></span></button></th>
+              <th><button type="button" data-sort="waves">波數 <span aria-hidden="true"></span></button></th>
+              <th><button type="button" data-sort="totalHp">總血量 <span aria-hidden="true"></span></button></th>
+              <th><button type="button" data-sort="totalExp">總經驗 <span aria-hidden="true"></span></button></th>
+              <th><button type="button" data-sort="expPerHp">總經驗/總血量 <span aria-hidden="true"></span></button></th>
+            </tr>
+          </thead>
+          <tbody id="stageRows"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

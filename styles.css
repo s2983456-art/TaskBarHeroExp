@@ -1,0 +1,219 @@
+:root {
+  color-scheme: dark;
+  --bg: #080c14;
+  --panel: #111827;
+  --panel-2: #0f172a;
+  --panel-3: #162033;
+  --line: #263245;
+  --line-soft: #1b2638;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #7dd3fc;
+  --accent-strong: #38bdf8;
+  --good: #86efac;
+  --row-a: #0c1220;
+  --row-b: #111a2c;
+  --row-hover: #1e293b;
+  --danger: #fca5a5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 18px;
+}
+
+.control-bar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 auto 14px;
+  max-width: 1440px;
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.title-block p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.level-control {
+  display: grid;
+  gap: 7px;
+  min-width: 160px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.level-control input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+}
+
+.level-control input:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.table-shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-3);
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line-soft);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+  font-weight: 700;
+}
+
+th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+th:not(:first-child) {
+  text-align: right;
+}
+
+th:not(:first-child) button {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+th button span {
+  min-width: 12px;
+  color: var(--accent);
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--row-a);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--row-b);
+}
+
+tbody tr:hover {
+  background: var(--row-hover);
+}
+
+td {
+  color: var(--text);
+}
+
+td.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+td.stage-name {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+td.level {
+  color: var(--accent);
+}
+
+td.exp {
+  color: var(--good);
+  font-weight: 700;
+}
+
+.empty-row td {
+  color: var(--danger);
+  text-align: center;
+  padding: 26px 12px;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 10px;
+  }
+
+  .control-bar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .title-block h1 {
+    font-size: 20px;
+  }
+
+  .level-control {
+    min-width: 0;
+  }
+}

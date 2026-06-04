@@ -1,0 +1,6 @@
+server.pid
+server.port
+server.stdout.log
+server.stderr.log
+page-check.png
+page-check-dom.html
